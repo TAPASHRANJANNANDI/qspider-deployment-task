@@ -1,0 +1,45 @@
+command: kubectl create ns qspider-task
+namespace/qspider-task created
+
+command: kubectl apply -f deployment.yaml
+deployment.apps/winter-gallery created
+
+NAME                              READY   STATUS    RESTARTS   AGE
+winter-gallery-58b9c69784-6ffz8   1/1     Running   0          79s
+winter-gallery-58b9c69784-m5l99   1/1     Running   0          79s
+winter-gallery-58b9c69784-mnmmk   1/1     Running   0          79s
+ 
+command: kubectl port-forward winter-gallery-58b9c69784-6ffz8 1127:80 
+Forwarding from 127.0.0.1:1127 -> 80
+Forwarding from [::1]:1127 -> 80
+Handling connection for 1127
+Handling connection for 1127
+
+command : kubectl apply -f deployment.yaml
+deployment.apps/winter-gallery configured
+
+Command: kubectl get pods -n qspider-task 
+NAME                             READY   STATUS    RESTARTS   AGE
+winter-gallery-5cdf54778-4fjfh   1/1     Running   0          106s
+winter-gallery-5cdf54778-4vrj9   1/1     Running   0          102s
+winter-gallery-5cdf54778-8b9wj   1/1     Running   0          97s
+
+
+command: kubectl port-forward winter-gallery-5cdf54778-4fjfh 1128:80 -n qspider-task
+Forwarding from 127.0.0.1:1128 -> 80
+Forwarding from [::1]:1128 -> 80
+Handling connection for 1128
+Handling connection for 1128
+command: kubectl set image deployment winter-gallery winter-gallery=nginx:latest
+command: kubectl set image deployment winter-gallery winter-gallery=nginx:latest -n qspider-task
+deployment.apps/winter-gallery image updated
+Command: kubectl get pods -n qspider-task 
+NAME                              READY   STATUS    RESTARTS   AGE
+winter-gallery-6cf7696f5b-5s8n9   1/1     Running   0          8s
+winter-gallery-6cf7696f5b-jvwvz   1/1     Running   0          12s
+winter-gallery-6cf7696f5b-rb9r7   1/1     Running   0          17s
+command: kubectl port-forward winter-gallery-6cf7696f5b-5s8n9 1128:80 -n qspider-task
+Forwarding from 127.0.0.1:1128 -> 80
+Forwarding from [::1]:1128 -> 80
+Handling connection for 1128
+Handling connection for 1128

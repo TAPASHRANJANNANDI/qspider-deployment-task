@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: winter-gallery
+  namespace: qspider-task
+  labels:
+    app: winter-gallery
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: winter-gallery
+  template:
+    metadata:
+      labels:
+        app: winter-gallery
+    spec:
+      containers:
+      - name: winter-gallery
+        image: tapashranjannandi/chain-submit:latest
+        ports:
+        - containerPort: 80
