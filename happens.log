@@ -43,3 +43,17 @@ Forwarding from 127.0.0.1:1128 -> 80
 Forwarding from [::1]:1128 -> 80
 Handling connection for 1128
 Handling connection for 1128
+Command: kubectl rollout undo deployment winter-gallery -n qspider-task
+deployment.apps/winter-gallery rolled back
+command: kubectl port-forward winter-gallery-6cf7696f5b-5s8n9 1128:80 -n qspider-task
+Command: kubectl get pods -n qspider-task 
+NAME                             READY   STATUS    RESTARTS   AGE
+winter-gallery-5cdf54778-j8kj4   1/1     Running   0          36s
+winter-gallery-5cdf54778-vkc9j   1/1     Running   0          41s
+winter-gallery-5cdf54778-z5d2v   1/1     Running   0          31s
+
+command: kubectl port-forward winter-gallery-5cdf54778-j8kj4 1128:80 -n qspider-task
+Forwarding from 127.0.0.1:1128 -> 80
+Forwarding from [::1]:1128 -> 80
+Handling connection for 1128
+Handling connection for 1128
